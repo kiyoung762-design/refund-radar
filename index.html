@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>숨은돈레이더 — 놓친 환급금·숨은 돈 3분 셀프 체크</title>
+<meta name="description" content="숨은돈레이더 — 국세청·국민건강보험공단·국민연금공단·금융결제원·여신금융협회·한국예탁결제원 등 공식 창구 30곳을 1분 진단, 소멸시효 캘린더, 스미싱 예방 체크리스트로 안내합니다. 주민등록번호·계좌번호는 입력하지 않습니다.">
+<meta name="theme-color" content="#0D1B2A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="숨은돈레이더">
+<meta property="og:title" content="숨은돈레이더 — 놓친 환급금·숨은 돈 3분 셀프 체크">
+<meta property="og:description" content="공식 창구 30곳 · 1분 진단 · 소멸시효 캘린더 · 스미싱 예방. 조회·신청은 각 공식 사이트에서 직접, 전액 무료.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icons/icon-16.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./css/app.css?v=1.0.0">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ══════════ 상단 바 ══════════ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="30" height="30" fill="none">
+          <circle cx="32" cy="32" r="24" stroke="#E3BE57" stroke-width="2.4" opacity=".55"/>
+          <circle cx="32" cy="32" r="15" stroke="#E3BE57" stroke-width="2.4" opacity=".8"/>
+          <path d="M32 32 49 19" stroke="#E3BE57" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="38.5" cy="44.5" r="2.4" fill="#35C79A"/>
+          <circle cx="22" cy="24" r="1.9" fill="#E3BE57"/>
+          <circle cx="47" cy="40" r="1.6" fill="#E3BE57" opacity=".8"/>
+          <path d="M32 13.5v4M50.5 32h-4M32 50.5v-4M13.5 32h4" stroke="#E3BE57" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="2.6" fill="#E3BE57"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>숨은<em>돈레이더</em></h1>
+        <p>놓친 환급금·숨은 돈 3분 셀프 체크</p>
+      </div>
+    </div>
+    <button type="button" class="btn-official" id="openSources" aria-haspopup="dialog">기준·출처</button>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <!-- ════════════════════════════════════════
+         TAB 1 : 1분 진단
+         ════════════════════════════════════════ -->
+    <section class="tab active" id="tab-diagnose" data-tab="diagnose" role="tabpanel" aria-labelledby="nav-diagnose">
+      <div class="hero">
+        <div class="hero-kicker">REFUND RADAR · 공식 창구만 연결</div>
+        <h2 class="hero-title">내가 놓친 돈,<span>1분이면 순서가 보입니다</span></h2>
+        <p class="hero-sub">상황을 체크하면 <b>지금 먼저 조회할 숨은 돈 항목</b>과 <b>남은 소멸시효</b>를 우선순위로 추려 드립니다. 금액은 추정하지 않고, 공식 창구와 사실만 안내합니다.</p>
+        <div class="hero-chips">
+          <span class="chip-gold">공식 항목 30개</span>
+          <span class="chip">전액 무료 조회</span>
+          <span class="chip">주민번호·계좌번호 입력 없음</span>
+          <span class="chip">체크는 이 기기에만 저장</span>
+        </div>
+      </div>
+
+      <div class="fact-grid" id="factGrid">
+        <div class="fact"><span class="fk">수록 공식 항목</span><span class="fv">30개 · 6개 분야</span></div>
+        <div class="fact"><span class="fk">공식 사이트 연결</span><span class="fv">30곳 접속 확인</span></div>
+        <div class="fact"><span class="fk">조회·신청 수수료</span><span class="fv">전액 무료</span></div>
+        <div class="fact"><span class="fk">기준일</span><span class="fv">2026.12.30</span></div>
+      </div>
+
+      <section class="card" id="dxCard">
+        <div class="card-head">
+          <span class="step-no">1</span>
+          <div>
+            <h3>내 상황에 해당하는 것을 모두 골라 주세요</h3>
+            <p class="card-sub">여러 개를 골라도 됩니다. 고른 상황은 이 기기에만 저장됩니다.</p>
+          </div>
+        </div>
+        <div class="sit-grid" id="sitGrid" role="group" aria-label="내 상황 선택"></div>
+        <div class="dx-actions">
+          <button type="button" class="btn-ghost" id="dxReset">선택 지우기</button>
+          <span class="dx-count" id="dxCount" aria-live="polite">0개 선택</span>
+        </div>
+      </section>
+
+      <section id="dxResult" aria-live="polite" hidden>
+        <div class="result-banner" id="dxBanner"></div>
+        <div class="cat-bars" id="dxCats"></div>
+        <div class="dx-rank" id="dxRank"></div>
+        <div class="notice-box" role="note">
+          <div class="notice-ico" aria-hidden="true">!</div>
+          <div>
+            <p><b>금액은 안내하지 않습니다.</b> 환급 여부와 금액은 개인별 소득·납부·이용 내역에 따라 달라 이 앱은 추정액을 지어내지 않습니다. 위 항목은 공식 사이트에서 직접 조회해 확인하세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="dxGuide">
+        <div class="card-head">
+          <span class="step-no">↗</span>
+          <div>
+            <h3>헷갈리면 이 순서로</h3>
+          </div>
+        </div>
+        <ol class="ordered-list">
+          <li><b>모르는 것은 한 번에 모아 조회</b> — 어카운트인포(계좌·휴면예금), 카드포인트 통합조회, 내보험찾아줌은 인증 한 번으로 여러 기관을 훑습니다.</li>
+          <li><b>세금은 홈택스·위택스로 나눠 확인</b> — 국세는 홈택스, 지방세는 위택스(서울은 이택스)입니다.</li>
+          <li><b>지로·문자 링크는 무시</b> — 조회·신청은 공식 사이트에 직접 접속해 진행합니다.</li>
+          <li><b>확인한 항목은 체크</b> — ‘소멸시효’ 탭에서 남은 것과 확인한 것을 한눈에 봅니다.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         TAB 2 : 전체 레이더
+         ════════════════════════════════════════ -->
+    <section class="tab" id="tab-radar" data-tab="radar" role="tabpanel" aria-labelledby="nav-radar" hidden>
+      <div class="page-head">
+        <span class="eyebrow">FULL RADAR · 전체 레이더</span>
+        <h2>숨은 돈 공식 창구 30곳</h2>
+        <p>국세·사회보험·금융·공공요금·자동차·법원까지 6개 분야 30개 항목입니다. 카드를 누르면 준비물·단계·주의점이 열리고, 공식 사이트로 바로 이동합니다.</p>
+      </div>
+
+      <div class="radar-stats" id="radarStats"></div>
+
+      <div class="radar-tools">
+        <label class="search-box" for="radarSearch">
+          <span class="search-ico" aria-hidden="true">⌕</span>
+          <input type="search" id="radarSearch" placeholder="항목·기관·키워드 검색 (예: 건보료, 휴면, 포인트, 장려금)" autocomplete="off" enterkeyhint="search">
+        </label>
+        <div class="cat-chips" id="catChips" role="group" aria-label="분야 선택"></div>
+      </div>
+
+      <div class="item-list" id="radarList"></div>
+      <p class="empty-note" id="radarEmpty" hidden>검색 결과가 없습니다. 다른 키워드로 찾아보세요.</p>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         TAB 3 : 소멸시효·캘린더
+         ════════════════════════════════════════ -->
+    <section class="tab" id="tab-timer" data-tab="timer" role="tabpanel" aria-labelledby="nav-timer" hidden>
+      <div class="page-head">
+        <span class="eyebrow">DEADLINE · 소멸시효 캘린더</span>
+        <h2>사라지기 전에 — 남은 기한 순</h2>
+        <p>소멸시효가 짧은 항목부터 정렬했습니다. 확인한 항목을 체크하면 진행률이 쌓이고, 이 기기에만 저장됩니다.</p>
+      </div>
+
+      <div class="due-wrap" id="dueWrap"></div>
+
+      <section class="card progress-card">
+        <div class="progress-head">
+          <div>
+            <span class="pk">내 확인 진행률</span>
+            <div class="pv"><b id="progressDone">0</b> / <span id="progressTotal">30</span> 항목 확인</div>
+          </div>
+          <div class="progress-ring" id="progressRing" aria-hidden="true"></div>
+        </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <p class="progress-note" id="progressNote"></p>
+      </section>
+
+      <div class="timer-list" id="timerList"></div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         TAB 4 : 스미싱·사기 방지
+         ════════════════════════════════════════ -->
+    <section class="tab" id="tab-scam" data-tab="scam" role="tabpanel" aria-labelledby="nav-scam" hidden>
+      <div class="page-head">
+        <span class="eyebrow">SCAM SHIELD · 스미싱·사기 방지</span>
+        <h2>“환급금 링크” 문자의 함정</h2>
+        <p>금융권 기관은 환급금 문자에 링크를 보내지 않고, 수수료를 요구하지 않으며, 비밀번호를 묻지 않습니다. 아래 7가지를 외워 두면 대부분의 사기를 거릅니다.</p>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">⚠</span>
+          <div><h3>이런 메시지는 사기입니다</h3></div>
+        </div>
+        <ul class="flag-list" id="flagList"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">✓</span>
+          <div>
+            <h3>안전 확인 6단계 (직접 점검)</h3>
+            <p class="card-sub">눌러서 체크해 보세요.</p>
+          </div>
+        </div>
+        <div class="safe-list" id="safeList"></div>
+        <div class="safe-score" id="safeScore" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">⌂</span>
+          <div><h3>공식 도메인 대조표</h3>
+            <p class="card-sub">주소창의 도메인이 정확히 이 문자열인지 확인하세요.</p></div>
+        </div>
+        <div class="domain-table" id="domainTable"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">☎</span>
+          <div><h3>신고·상담 번호</h3></div>
+        </div>
+        <div class="contact-grid" id="scamContacts"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">!</span>
+          <div><h3>이미 링크를 눌렀다면</h3></div>
+        </div>
+        <ol class="ordered-list" id="scamSteps"></ol>
+      </section>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         TAB 5 : 계산·팁
+         ════════════════════════════════════════ -->
+    <section class="tab" id="tab-tips" data-tab="tips" role="tabpanel" aria-labelledby="nav-tips" hidden>
+      <div class="page-head">
+        <span class="eyebrow">CALC &amp; TIPS · 계산·팁</span>
+        <h2>공식 기준으로만 계산합니다</h2>
+        <p>장려금 요건과 경정청구 기한을 공식 수치로 확인해 보세요. 결과는 참고용이며 최종 판단은 국세청·공단·지자체 안내를 따릅니다.</p>
+      </div>
+
+      <section class="card calc-card">
+        <div class="card-head">
+          <span class="step-no">A</span>
+          <div>
+            <h3>근로·자녀장려금 자가 체크</h3>
+            <p class="card-sub" id="jrBasis">2025년 귀속 기준 (국세청 2026년 안내)</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>가구 유형</span>
+            <select id="jrHouse">
+              <option value="single">단독가구 (배우자·부양자녀 없음)</option>
+              <option value="dual">홑벌이가구 (외벌이·한 명 소득)</option>
+              <option value="couple">맞벌이가구 (부부 모두 소득)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>부부합산 연소득 (만 원)</span>
+            <input type="number" id="jrIncome" inputmode="numeric" min="0" step="100" placeholder="예: 2800">
+          </label>
+          <label class="field-check">
+            <input type="checkbox" id="jrChild">
+            <span>18세 미만 자녀가 있다</span>
+          </label>
+          <label class="field-check">
+            <input type="checkbox" id="jrProp" checked>
+            <span>재산 합계액 2억 4천만 원 미만이다</span>
+          </label>
+        </div>
+        <button type="button" class="btn-gold" id="jrRun">요건 확인하기</button>
+        <div class="calc-result" id="jrResult" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="card calc-card">
+        <div class="card-head">
+          <span class="step-no">B</span>
+          <div>
+            <h3>종합소득세 경정청구 기한 계산</h3>
+            <p class="card-sub">법정신고기한 후 5년 (국세기본법 제45조의2)</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>귀속연도</span>
+            <select id="gjYear"></select>
+          </label>
+        </div>
+        <button type="button" class="btn-gold" id="gjRun">기한 확인하기</button>
+        <div class="calc-result" id="gjResult" aria-live="polite" hidden></div>
+      </section>
+
+      <div class="tip-checklists" id="tipChecklists"></div>
+
+      <section class="card">
+        <div class="card-head">
+          <span class="step-no">📅</span>
+          <div><h3>해마다 되풀이되는 공식 일정</h3></div>
+        </div>
+        <ul class="year-list" id="yearList"></ul>
+      </section>
+    </section>
+
+    <!-- ══════════ 푸터 ══════════ -->
+    <footer class="footer">
+      <div class="footer-brand"><b>숨은돈레이더</b> · <span>다온소프트(DAONSOFT)</span></div>
+      <p class="footer-note">이 앱은 공개된 공공기관·금융협회 안내를 바탕으로 만든 개인 참고용 안내 앱입니다. 공공기관·금융기관이 아니며, 조회·신청은 각 공식 사이트에서 직접 진행합니다.</p>
+      <div class="footer-links">
+        <button type="button" class="link-btn" id="openSources2">기준·출처 보기</button>
+        <span aria-hidden="true">·</span>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <span aria-hidden="true">·</span>
+        <span>기준일 2026.12.30</span>
+      </div>
+      <p class="footer-copy">© 2026 DAONSOFT. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- ══════════ 하단 고정 : 면책 문구 + 탭바 ══════════ -->
+  <div class="bottom-dock">
+    <div class="dock-inner">
+      <div class="fixed-disclaimer" role="note">
+        <span class="fd-ico" aria-hidden="true"></span>
+        <span id="fixedDisclaimerText">본 앱은 국세청·국민건강보험공단·금융결제원·여신금융협회 등 공개 자료를 바탕으로 만든 개인 참고용 안내 앱이며, 공식 공공기관이나 금융기관이 아닙니다. 실제 조회·신청은 각 공식 사이트에서 직접 진행하세요.</span>
+      </div>
+      <nav class="tabbar" role="tablist" aria-label="주요 메뉴">
+        <button type="button" class="tabbtn active" id="nav-diagnose" data-tab="diagnose" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.8 15.8 21 21M11 8v6m-3-3h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>1분 진단</span>
+        </button>
+        <button type="button" class="tabbtn" id="nav-radar" data-tab="radar" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".7"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+          <span>전체 레이더</span>
+        </button>
+        <button type="button" class="tabbtn" id="nav-timer" data-tab="timer" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 9.2V13l2.6 1.8M9.5 3.2h5M12 3.2v2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>소멸시효</span>
+        </button>
+        <button type="button" class="tabbtn" id="nav-scam" data-tab="scam" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4.5 6.4v5.3c0 4.3 3 7.6 7.5 8.8 4.5-1.2 7.5-4.5 7.5-8.8V6.4L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.2v4.2m0 2.2v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>사기 방지</span>
+        </button>
+        <button type="button" class="tabbtn" id="nav-tips" data-tab="tips" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.4 8h7.2M8.4 12h2.4m2.4 0h2.4M8.4 16h2.4m2.4 0h2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>계산·팁</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ══════════ 기준·출처 모달 ══════════ -->
+  <div class="modal" id="sourceModal" role="dialog" aria-modal="true" aria-labelledby="sourceTitle" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">SOURCES · 기준·출처</span>
+          <h3 id="sourceTitle">확인한 공식 자료 (기준일 2026.12.30)</h3>
+        </div>
+        <button type="button" class="modal-x" id="closeSources" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="notice-box compact" role="note">
+          <div class="notice-ico" aria-hidden="true">!</div>
+          <div><p>본 앱은 국세청·국민건강보험공단·금융결제원·여신금융협회 등 공개 자료를 바탕으로 만든 개인 참고용 안내 앱이며, 공식 공공기관이나 금융기관이 아닙니다. 실제 조회·신청은 각 공식 사이트에서 직접 진행하세요.</p></div>
+        </div>
+        <h4 class="modal-sub">수록한 공식 창구 30곳</h4>
+        <ol class="source-list" id="sourceList"></ol>
+        <h4 class="modal-sub">적용한 법령·제도 기준</h4>
+        <ul class="source-notes">
+          <li>국세기본법 제45조의2 — 경정청구 5년(후발적 사유 3개월)</li>
+          <li>지방세기본법 제64조 — 지방세 환급권 5년</li>
+          <li>국민건강보험법 제91조 — 보험료 과오납 환급·본인부담금 환급권 3년</li>
+          <li>산업재해보상보험법 제112조 — 보험급여 3년, 장해·유족급여 5년</li>
+          <li>국민연금법 — 반환일시금 5년(지급연령도달 사유 10년)</li>
+          <li>고용보험법 제64조 — 조기재취업수당</li>
+          <li>송달료규칙 — 송달료 잔액 환급, 환급청구 없으면 10년 국고귀속</li>
+          <li>유실물법 — 공고 6개월, 습득자 소유권 취득 시 22% 기타소득세</li>
+          <li>2026년 국민건강보험 본인부담상한액 최고 843만 원(요양병원 120일 초과 등 1,096만 원)</li>
+          <li>근로·자녀장려금 2025년 귀속 소득기준(단독 2,200·홑벌이 3,200·맞벌이 4,400만 원), 재산 2.4억 원 미만</li>
+        </ul>
+        <p class="source-foot">수록 내용은 2026.12.30 기준 공개 안내이며, 제도·기간·주소는 바뀔 수 있습니다. 신청 전 각 공식 사이트의 최신 공지를 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="./js/data.js?v=1.0.0"></script>
+<script src="./js/app.js?v=1.0.0"></script>
+</body>
+</html>
